@@ -1,1 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>رزرو نوبت مژه</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet"/>
+<style>
+:root{--bg:#070b16;--card:#111a30;--card2:#16203a;--border:#1f2b48;--text:#e6ecff;--muted:#8b9ac2;--a1:#f472b6;--a2:#a855f7;--gold:#fbbf24;--ok:#22c55e;--danger:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Vazirmatn',system-ui,sans-serif;background:radial-gradient(1200px 800px at 20% -10%,#3b1e6e 0,transparent 50%),radial-gradient(1000px 700px at 100% 0,#5b2a5e 0,transparent 45%),var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,22,.8);border-bottom:1px solid var(--border)}
+.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:19px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;color:transparent}
+.contact{margin-right:auto;display:flex;gap:8px}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.btn-tg{background:linear-gradient(90deg,#0088cc,#229ED9);border:none;color:#fff}
+.hero,.section{max-width:1100px;margin:auto;padding:30px 20px}
+.hero{text-align:center;padding-top:45px}
+.hero h1{font-size:clamp(24px,4vw,38px);margin-bottom:10px}
+.hero p,.sec-sub,.empty{color:var(--muted);font-size:13px}
+.services-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.service,.booking-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+.service{cursor:pointer;position:relative;transition:.2s}
+.service.selected{border-color:var(--a1);box-shadow:0 0 0 2px rgba(244,114,182,.3)}
+.service h3{font-size:16px;margin-bottom:8px}
+.service .desc{font-size:12px;color:var(--muted);margin-bottom:12px}
+.service .meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.service .price,.selected-service .price{color:var(--gold);font-weight:800;font-size:17px}
+.duration{font-size:12px;color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;outline:none}
+textarea{min-height:65px;resize:vertical}
+.time-slots{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+.slot{padding:10px 6px;text-align:center;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer;font-family:inherit;font-size:13px;font-weight:600}
+.slot.active{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+.selected-service{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;margin-bottom:16px;background:rgba(244,114,182,.12);border:1px solid rgba(244,114,182,.4);border-radius:12px}
+.summary{display:none;margin-top:16px;padding:14px;background:var(--bg);border:1px dashed var(--border);border-radius:12px;font-size:13px;line-height:2}
+.summary.show{display:block}
+.summary b{color:var(--gold)}
+.submit-btn{width:100%;padding:14px;margin-top:16px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal.show{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;max-width:420px;width:100%;text-align:center;max-height:90vh;overflow-y:auto}
+.pay-box{background:var(--bg);border-radius:14px;padding:18px;margin:16px 0;text-align:right}
+.pay-box h4{text-align:center;margin-bottom:10px}
+.card-info{background:var(--card2);padding:12px;border-radius:10px;margin:10px 0;font-size:13px;line-height:2}
+.card-info b{color:var(--gold);font-family:monospace;direction:ltr;display:inline-block}
+.tg-send-btn{display:block;padding:12px;border-radius:10px;background:linear-gradient(90deg,#0088cc,#229ED9);color:#fff;text-align:center;font-weight:700;margin-top:10px}
+.close-btn{padding:10px 24px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-family:inherit;cursor:pointer}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">✨ <span id="bizName"></span></div>
+    <div class="contact">
+      <a class="btn btn-tg" id="tgBtn" target="_blank">📱 تلگرام</a>
+      <a class="btn" id="callBtn">📞 تماس</a>
+    </div>
+  </div>
+</header>
 
+<section class="hero">
+  <h1 id="heroTitle"></h1>
+  <p id="heroSub"></p>
+</section>
+
+<section class="section">
+  <h2>💅 خدمات ما</h2>
+  <p class="sec-sub">یکی از خدمات زیر را برای رزرو انتخاب کنید</p>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<section class="section" id="bookingSection" style="display:none">
+  <h2>📅 رزرو نوبت</h2>
+  <div class="booking-box">
+    <div class="selected-service" id="selectedServiceBox"></div>
+    <div class="form-group"><label>📆 تاریخ</label><input id="dateInput" type="date"/></div>
+    <div class="form-group"><label>⏰ ساعت</label><div class="time-slots" id="timeSlots"></div></div>
+    <div class="form-group"><label>👤 نام و نام خانوادگی *</label><input id="nameInput" type="text" placeholder="مثلاً: سارا احمدی"/></div>
+    <div class="form-group"><label>📱 شماره تماس *</label><input id="phoneInput" type="tel" placeholder="0912..." inputmode="numeric"/></div>
+    <div class="form-group"><label>📝 توضیحات (اختیاری)</label><textarea id="noteInput" placeholder="هر نکته‌ای که باید بدانیم"></textarea></div>
+    <div class="summary" id="summary"></div>
+    <button class="submit-btn" id="submitBtn" onclick="submitBooking()">✅ ثبت رزرو</button>
+  </div>
+</section>
+
+<div class="modal" id="successModal">
+  <div class="modal-box">
+    <div style="font-size:50px">✅</div>
+    <h3>رزرو شما ثبت شد!</h3>
+    <div class="pay-box">
+      <h4>💳 پرداخت</h4>
+      <p style="text-align:center;font-size:13px">مبلغ <b id="payAmount" style="color:var(--gold)"></b> تومان را به کارت زیر واریز کنید:</p>
+      <div class="card-info">
+        <div>شماره کارت: <b id="payCard"></b></div>
+        <div>به نام: <b id="payHolder"></b></div>
+        <div>بانک: <b id="payBank"></b></div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:var(--muted)">📸 تصویر رسید را در تلگرام بفرستید</p>
+      <a class="tg-send-btn" id="tgSendBtn" target="_blank">📤 ارسال رسید در تلگرام</a>
+    </div>
+    <button class="close-btn" onclick="closeModal()">بستن</button>
+  </div>
+</div>
+
+<footer>
+  <p>© <span id="year"></span> <span id="footName"></span> — تمام حقوق محفوظ است</p>
+  <p style="margin-top:8px">📞 <a id="footPhone"></a> — ✉️ <a id="footTg">تلگرام</a></p>
+</footer>
+
+<script src="config.js"></script>
+<script>
+const faNum=n=>Number(n).toLocaleString('fa-IR'),faDigits=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),pad2=n=>String(n).padStart(2,'0');
+function formatPersianDate(str){try{const[y,m,d]=str.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}catch(e){return str;}}
+document.getElementById('bizName').textContent=CONFIG.businessName;
+document.getElementById('heroTitle').textContent='✨ '+CONFIG.businessName;
+document.getElementById('heroSub').textContent=CONFIG.tagline;
+document.getElementById('tgBtn').href=CONFIG.telegram;
+document.getElementById('callBtn').href='tel:+98'+CONFIG.phone.replace(/^0/,'');
+document.getElementById('footPhone').textContent=CONFIG.phone;
+document.getElementById('footPhone').href='tel:+98'+CONFIG.phone.replace(/^0/,'');
+document.getElementById('footTg').href=CONFIG.telegram;
+document.getElementById('footName').textContent=CONFIG.businessName;
+document.getElementById('year').textContent=faDigits(new Date().getFullYear());
+const dateInput=document.getElementById('dateInput'),now=new Date(),today=now.getFullYear()+'-'+pad2(now.getMonth()+1)+'-'+pad2(now.getDate());
+dateInput.min=today;dateInput.value=today;
+let SERVICES=[],selectedService=null,selectedTime=null;
+async function loadServices(){try{const r=await fetch('services.json?_='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(Array.isArray(d)&&d.length){SERVICES=d.filter(s=>s.active!==false);return;}}}catch(e){}SERVICES=[{id:1,name:'اکستنشن مژه کلاسیک',price:450000,duration:90,description:'مژه طبیعی برای هر روز',active:true}];}
+function renderServices(){const g=document.getElementById('servicesGrid');g.innerHTML=SERVICES.map(s=>`<div class="service" data-id="${s.id}"><h3>${s.name}</h3><div class="desc">${s.description||''}</div><div class="meta"><div class="price">${faNum(s.price)} تومان</div><div class="duration">⏱ ${faNum(s.duration)} دقیقه</div></div></div>`).join('');g.querySelectorAll('.service').forEach(el=>el.onclick=()=>selectService(Number(el.dataset.id)));}
+function selectService(id){selectedService=SERVICES.find(s=>s.id===id);if(!selectedService)return;document.querySelectorAll('.service').forEach(el=>el.classList.toggle('selected',Number(el.dataset.id)===id));const b=document.getElementById('bookingSection');b.style.display='block';b.scrollIntoView({behavior:'smooth'});document.getElementById('selectedServiceBox').innerHTML=`<div><b>💅 ${selectedService.name}</b><div style="font-size:12px;color:var(--muted)">⏱ ${faNum(selectedService.duration)} دقیقه</div></div><div class="price">${faNum(selectedService.price)} تومان</div>`;selectedTime=null;renderTimeSlots();updateSummary();}
+function renderTimeSlots(){const box=document.getElementById('timeSlots');if(!selectedService)return;const start=CONFIG.workStartHour*60,end=CONFIG.workEndHour*60,dur=selectedService.duration,slots=[];for(let m=start;m+dur<=end;m+=60)slots.push(pad2(Math.floor(m/60))+':'+pad2(m%60));box.innerHTML=slots.map(t=>`<button class="slot" data-time="${t}">${faDigits(t)}</button>`).join('');box.querySelectorAll('.slot').forEach(el=>el.onclick=()=>{box.querySelectorAll('.slot').forEach(x=>x.classList.remove('active'));el.classList.add('active');selectedTime=el.dataset.time;updateSummary();});}
+dateInput.addEventListener('change',()=>{selectedTime=null;renderTimeSlots();updateSummary();});
+['nameInput','phoneInput','noteInput'].forEach(id=>document.getElementById(id).addEventListener('input',updateSummary));
+function updateSummary(){const box=document.getElementById('summary'),date=dateInput.value,name=document.getElementById('nameInput').value.trim(),phone=document.getElementById('phoneInput').value.trim();if(!selectedService||!date||!selectedTime||!name||!phone){box.classList.remove('show');return;}box.innerHTML=`📅 تاریخ: <b>${formatPersianDate(date)}</b><br>⏰ ساعت: <b>${faDigits(selectedTime)}</b><br>💅 خدمت: <b>${selectedService.name}</b><br>💰 مبلغ: <b>${faNum(selectedService.price)} تومان</b>`;box.classList.add('show');}
+async function submitBooking(){const date=dateInput.value,name=document.getElementById('nameInput').value.trim(),phone=document.getElementById('phoneInput').value.trim(),note=document.getElementById('noteInput').value.trim();if(!selectedService||!date||!selectedTime||!name||!phone)return alert('لطفاً همه فیلدهای ضروری را کامل کنید');const b={service:selectedService.name,price:selectedService.price,duration:selectedService.duration,date:formatPersianDate(date),dateRaw:date,time:selectedTime,name,phone,note};const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='⏳ در حال ارسال...';try{await sendBooking(b);showSuccess(b);}catch(e){alert('خطا در ارسال؛ مستقیم در تلگرام پیام دهید.');window.open(CONFIG.telegram,'_blank');}finally{btn.disabled=false;btn.textContent='✅ ثبت رزرو';}}
+async function sendBooking(b){try{const arr=JSON.parse(localStorage.getItem('lash_bookings')||'[]');arr.push(b);localStorage.setItem('lash_bookings',JSON.stringify(arr));}catch(e){}const msg=formatMessage(b);if(CONFIG.botToken&&CONFIG.chatId){const r=await fetch('https://api.telegram.org/bot'+CONFIG.botToken+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CONFIG.chatId,text:msg,parse_mode:'HTML'})});const d=await r.json();if(!d.ok)throw new Error();return;}const tg=CONFIG.telegram,isU=tg.includes('t.me/')&&!tg.includes('t.me/+');if(isU){window.open(tg+(tg.includes('?')?'&':'?')+'text='+encodeURIComponent(msg),'_blank');}else{window.open(tg,'_blank');try{await navigator.clipboard.writeText(msg);alert('متن رزرو کپی شد؛ در تلگرام پیست و ارسال کنید.');}catch(e){alert(msg);}}}
+function formatMessage(b){return '🌸 رزرو جدید\n\n💅 خدمت: '+b.service+'\n💰 مبلغ: '+faNum(b.price)+' تومان\n📅 تاریخ: '+b.date+'\n⏰ ساعت: '+faDigits(b.time)+'\n👤 نام: '+b.name+'\n📱 تلفن: '+b.phone+(b.note?'\n📝 توضیحات: '+b.note:'');}
+function showSuccess(b){document.getElementById('payAmount').textContent=faNum(b.price);document.getElementById('payCard').textContent=CONFIG.cardNumber;document.getElementById('payHolder').textContent=CONFIG.cardHolder;document.getElementById('payBank').textContent=CONFIG.bankName;document.getElementById('tgSendBtn').href=CONFIG.telegram;document.getElementById('successModal').classList.add('show');}
+function closeModal(){document.getElementById('successModal').classList.remove('show');document.getElementById('nameInput').value='';document.getElementById('phoneInput').value='';document.getElementById('noteInput').value='';selectedTime=null;document.querySelectorAll('.slot').forEach(x=>x.classList.remove('active'));updateSummary();window.scrollTo({top:0,behavior:'smooth'});}
+(async()=>{await loadServices();renderServices();})();
+</script>
+</body>
+</html>
