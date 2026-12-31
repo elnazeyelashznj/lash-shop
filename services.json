@@ -1,8 +1,3 @@
 [
-  {"id": 1, "name": "اکستنشن مژه کلاسیک", "price": 450000, "duration": 90, "description": "مژه طبیعی و زیبا برای هر روز", "active": true},
-  {"id": 2, "name": "اکستنشن مژه والیوم", "price": 750000, "duration": 120, "description": "مژه‌های پرپشت و دراماتیک", "active": true},
-  {"id": 3, "name": "لیفت مژه", "price": 350000, "duration": 60, "description": "مژه‌های خودتان را بالا ببرید", "active": true},
-  {"id": 4, "name": "مژه هیبرید", "price": 600000, "duration": 105, "description": "ترکیبی از کلاسیک و والیوم", "active": true},
-  {"id": 5, "name": "ترمیم مژه", "price": 300000, "duration": 60, "description": "پرکردن مژه‌های ریخته شده", "active": true},
-  {"id": 6, "name": "پاک کردن مژه", "price": 150000, "duration": 30, "description": "پاک کردن کامل مژه‌ها", "active": true}
+  {"id": 1, "name": "مژه هیدن", "price": 1000000, "duration": 105, "description": "مژه‌های طبیعی، ظریف و خاص به سبک هیدن", "active": true}
 ]
