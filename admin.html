@@ -1,1 +1,380 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>پنل مدیریت</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+<style>
+:root{
+  --bg:#070b16; --card:#111a30; --card2:#16203a; --border:#1f2b48;
+  --text:#e6ecff; --muted:#8b9ac2; --a1:#f472b6; --a2:#a855f7;
+  --ok:#22c55e; --danger:#ef4444; --gold:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn',system-ui,sans-serif;
+  background:radial-gradient(1200px 800px at 20% -10%,#3b1e6e 0%,transparent 50%),
+             radial-gradient(1000px 700px at 100% 0%,#5b2a5e 0%,transparent 45%),
+             var(--bg);
+  color:var(--text); min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
 
+.login-wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px}
+.login-box{
+  background:var(--card); border:1px solid var(--border); border-radius:20px;
+  padding:36px; width:100%; max-width:380px; text-align:center;
+}
+.login-box h2{margin-bottom:8px; font-size:22px}
+.login-box p{color:var(--muted); font-size:13px; margin-bottom:20px}
+.login-box input{
+  width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border);
+  background:var(--bg); color:var(--text); font-family:inherit; font-size:14px;
+  outline:none; margin-bottom:12px;
+}
+.login-box input:focus{border-color:var(--a1)}
+.login-box button{
+  width:100%; padding:12px; border-radius:10px; border:none;
+  background:linear-gradient(90deg,var(--a1),var(--a2)); color:#fff;
+  font-family:inherit; font-weight:700; cursor:pointer; font-size:14px;
+}
+
+.wrap{display:none; max-width:1100px; margin:auto; padding:20px}
+.wrap.show{display:block}
+.top{
+  display:flex; align-items:center; gap:12px; margin-bottom:20px;
+  padding:16px 20px; background:var(--card); border:1px solid var(--border);
+  border-radius:16px; flex-wrap:wrap;
+}
+.top h1{font-size:18px; font-weight:800}
+.top .actions{margin-right:auto; display:flex; gap:8px; flex-wrap:wrap}
+.btn{
+  padding:9px 16px; border-radius:10px; border:1px solid var(--border);
+  background:var(--card2); color:var(--text); font-family:inherit;
+  font-size:13px; cursor:pointer; font-weight:600; transition:.2s;
+}
+.btn:hover{border-color:var(--a1)}
+.btn.primary{background:linear-gradient(90deg,var(--a1),var(--a2)); border:none; color:#fff}
+.btn.danger{background:var(--danger); border:none; color:#fff}
+.btn.ok{background:var(--ok); border:none; color:#fff}
+
+.tabs{display:flex; gap:6px; margin-bottom:20px; flex-wrap:wrap}
+.tab{
+  padding:10px 18px; border-radius:10px; border:1px solid var(--border);
+  background:var(--card); color:var(--muted); cursor:pointer;
+  font-family:inherit; font-size:13px; font-weight:600;
+}
+.tab.active{background:linear-gradient(90deg,var(--a1),var(--a2)); color:#fff; border-color:transparent}
+
+.panel{display:none}
+.panel.show{display:block}
+
+.form-box{
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:22px; margin-bottom:20px;
+}
+.form-box h3{font-size:16px; margin-bottom:16px}
+.form-grid{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.field{display:flex; flex-direction:column; gap:6px}
+.field label{font-size:12px; color:var(--muted); font-weight:600}
+.field input, .field textarea{
+  padding:10px 12px; border-radius:10px; border:1px solid var(--border);
+  background:var(--bg); color:var(--text); font-family:inherit;
+  font-size:13px; outline:none;
+}
+.field input:focus, .field textarea:focus{border-color:var(--a1)}
+.field textarea{resize:vertical; min-height:60px}
+.form-actions{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+
+.item{
+  display:flex; align-items:center; gap:12px; padding:14px 18px;
+  border-bottom:1px solid var(--border);
+}
+.item:last-child{border-bottom:none}
+.item-info{flex:1; min-width:0}
+.item-name{font-weight:700; font-size:14px; margin-bottom:4px}
+.item-meta{font-size:12px; color:var(--muted); display:flex; gap:12px; flex-wrap:wrap}
+.item-meta .price{color:var(--gold); font-weight:700}
+.icon-btn{
+  width:34px; height:34px; border-radius:8px; border:1px solid var(--border);
+  background:var(--bg); color:var(--text); cursor:pointer;
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+}
+.icon-btn:hover{border-color:var(--a1)}
+.icon-btn.del:hover{border-color:var(--danger); color:var(--danger)}
+
+.table-box{background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden}
+.table-box h3{padding:16px 20px; font-size:16px; border-bottom:1px solid var(--border)}
+
+.empty{text-align:center; padding:40px 20px; color:var(--muted); font-size:14px}
+
+.toast{
+  position:fixed; bottom:20px; right:20px; padding:12px 20px;
+  background:var(--card2); border:1px solid var(--a1); border-radius:10px;
+  color:var(--text); font-size:14px; z-index:100;
+  transform:translateY(100px); opacity:0; transition:.3s;
+}
+.toast.show{transform:translateY(0); opacity:1}
+</style>
+</head>
+<body>
+
+<div class="login-wrap" id="loginWrap">
+  <div class="login-box">
+    <h2>🔐 ورود به پنل</h2>
+    <p>رمز عبور را وارد کنید</p>
+    <input id="pw" type="password" placeholder="رمز عبور" />
+    <button onclick="tryLogin()">ورود</button>
+  </div>
+</div>
+
+<div class="wrap" id="panel">
+  <div class="top">
+    <h1>⚙️ پنل مدیریت</h1>
+    <div class="actions">
+      <a class="btn" href="index.html" target="_blank">👁️ مشاهده سایت</a>
+      <button class="btn danger" onclick="logout()">🚪 خروج</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="services">💅 خدمات</button>
+    <button class="tab" data-tab="bookings">📅 رزروها</button>
+    <button class="tab" data-tab="settings">⚙️ راهنما</button>
+  </div>
+
+  <div class="panel show" id="panel-services">
+    <div class="form-box">
+      <h3 id="svcFormTitle">➕ افزودن خدمت جدید</h3>
+      <div class="form-grid">
+        <div class="field"><label>نام خدمت *</label><input id="svc-name" type="text" /></div>
+        <div class="field"><label>قیمت (تومان) *</label><input id="svc-price" type="number" /></div>
+        <div class="field"><label>مدت زمان (دقیقه) *</label><input id="svc-duration" type="number" /></div>
+        <div class="field" style="grid-column:1/-1"><label>توضیحات</label><input id="svc-desc" type="text" /></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" onclick="saveService()">💾 ذخیره</button>
+        <button class="btn" onclick="resetServiceForm()">🔄 پاک کردن</button>
+      </div>
+    </div>
+
+    <div class="table-box">
+      <h3>📋 خدمات فعلی</h3>
+      <div id="servicesList"></div>
+    </div>
+
+    <div class="form-actions" style="margin-top:16px">
+      <button class="btn ok" onclick="exportServices()">⬇️ خروجی services.json</button>
+      <button class="btn" onclick="resetFromGithub()">🔄 بازخوانی از گیت‌هاب</button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-bookings">
+    <div class="table-box">
+      <h3>📅 رزروهای ثبت‌شده (روی این دستگاه)</h3>
+      <div id="bookingsList"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-settings">
+    <div class="form-box">
+      <h3>📖 راهنمای تنظیمات</h3>
+      <div style="background:var(--bg);padding:16px;border-radius:10px;font-size:13px;line-height:2;color:var(--muted)">
+        برای تغییر شماره کارت، تلگرام، رمز یا ربات، فایل <code>config.js</code> را در گیت‌هاب ویرایش کن.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_PASSWORD = "radin1404";
+
+const faNum = n => Number(n).toLocaleString('fa-IR');
+const faDigits = s => String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+
+if (sessionStorage.getItem('lash_admin') === '1') showPanel();
+
+function tryLogin(){
+  if (document.getElementById('pw').value === ADMIN_PASSWORD){
+    sessionStorage.setItem('lash_admin', '1');
+    showPanel();
+  } else alert('رمز اشتباه است');
+}
+function logout(){ sessionStorage.removeItem('lash_admin'); location.reload(); }
+
+let services = [];
+let editingId = null;
+let bookings = [];
+
+async function showPanel(){
+  document.getElementById('loginWrap').style.display = 'none';
+  document.getElementById('panel').classList.add('show');
+  await loadServices();
+  renderServices();
+  renderBookings();
+}
+
+async function loadServices(){
+  const saved = localStorage.getItem('lash_services');
+  if (saved){
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length){
+        services = parsed;
+        bookings = JSON.parse(localStorage.getItem('lash_bookings') || '[]');
+        return;
+      }
+    } catch(e){}
+  }
+
+  try {
+    const res = await fetch('services.json?_=' + Date.now(), {cache:'no-store'});
+    if (res.ok){
+      const data = await res.json();
+      if (Array.isArray(data)) services = data;
+    }
+  } catch(e){}
+
+  bookings = JSON.parse(localStorage.getItem('lash_bookings') || '[]');
+}
+
+function persistServices(){
+  localStorage.setItem('lash_services', JSON.stringify(services));
+}
+
+function renderServices(){
+  const box = document.getElementById('servicesList');
+  if (!services.length){
+    box.innerHTML = '<div class="empty">هنوز خدمتی ثبت نشده</div>';
+    return;
+  }
+  box.innerHTML = services.map(s => `
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">${s.name}</div>
+        <div class="item-meta">
+          <span class="price">${faNum(s.price)} تومان</span>
+          <span>⏱ ${faNum(s.duration)} دقیقه</span>
+          ${s.description ? `<span>${s.description}</span>` : ''}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="icon-btn" onclick="editService(${s.id})">✏️</button>
+        <button class="icon-btn del" onclick="deleteService(${s.id})">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBookings(){
+  const box = document.getElementById('bookingsList');
+  if (!bookings.length){
+    box.innerHTML = '<div class="empty">هنوز رزروی ثبت نشده</div>';
+    return;
+  }
+  box.innerHTML = bookings.slice().reverse().map(b => `
+    <div class="item">
+      <div class="item-info">
+        <div class="item-name">${b.service} — ${b.name}</div>
+        <div class="item-meta">
+          <span>📅 ${b.date} — ⏰ ${faDigits(b.time)}</span>
+          <span>📱 ${b.phone}</span>
+          <span class="price">${faNum(b.price)} تومان</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveService(){
+  const name = document.getElementById('svc-name').value.trim();
+  const price = Number(document.getElementById('svc-price').value);
+  const duration = Number(document.getElementById('svc-duration').value);
+  const desc = document.getElementById('svc-desc').value.trim();
+  if (!name || !price || !duration){ alert('نام، قیمت و مدت زمان الزامی است'); return; }
+
+  const data = {name, price, duration, description: desc, active: true};
+  if (editingId !== null){
+    const idx = services.findIndex(s => s.id === editingId);
+    if (idx >= 0) services[idx] = {...services[idx], ...data};
+    showToast('✅ ویرایش شد');
+  } else {
+    data.id = Date.now();
+    services.push(data);
+    showToast('✅ اضافه شد');
+  }
+  persistServices();
+  resetServiceForm();
+  renderServices();
+}
+
+function editService(id){
+  const s = services.find(x => x.id === id);
+  if (!s) return;
+  editingId = id;
+  document.getElementById('svc-name').value = s.name;
+  document.getElementById('svc-price').value = s.price;
+  document.getElementById('svc-duration').value = s.duration;
+  document.getElementById('svc-desc').value = s.description || '';
+  document.getElementById('svcFormTitle').textContent = '✏️ ویرایش خدمت';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function deleteService(id){
+  if (!confirm('این خدمت حذف شود؟')) return;
+  services = services.filter(s => s.id !== id);
+  persistServices();
+  renderServices();
+  showToast('🗑️ حذف شد');
+}
+
+function resetServiceForm(){
+  editingId = null;
+  ['svc-name','svc-price','svc-duration','svc-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('svcFormTitle').textContent = '➕ افزودن خدمت جدید';
+}
+
+function exportServices(){
+  if (!services.length){ showToast('خدمتی برای خروجی نیست'); return; }
+  const data = services.map(({id, ...rest}) => rest);
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'services.json'; a.click();
+  URL.revokeObjectURL(url);
+  showToast('✅ دانلود شد');
+}
+
+async function resetFromGithub(){
+  if (!confirm('از گیت‌هاب بازخوانی شود؟')) return;
+  localStorage.removeItem('lash_services');
+  await loadServices();
+  renderServices();
+  showToast('✅ بازخوانی شد');
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.onclick = () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('show');
+  };
+});
+
+document.getElementById('pw')?.addEventListener('keydown', e => {
+  if (e.key === 'Enter') tryLogin();
+});
+</script>
+</body>
+</html>
