@@ -1,7 +1,7 @@
 const CONFIG = {
-  businessName: "مرکز مژه رادین",
+  businessName: "مژه الناز آیلش",
   tagline: "زیبایی مژه‌های شما، تخصص ما",
-  phone: "09394083327",
+  phone: "09124421767",
   telegram: "https://t.me/+989394083327",
   botToken: "",
   chatId: "",
